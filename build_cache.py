@@ -17,8 +17,8 @@ LONLAT_FILE  = './Lon-Lat.xlsx'
 CACHE_SAVE_PATH = './heatwave_dataset_cache_regression.npz'
 
 # Hang so Robust Scaler cua Y (chung cho moi tram) - phai khop voi script tao y_*.xlsx
-MEDIAN_VAL = 30.4
-IQR_VAL    = 7.2
+MEDIAN_VAL = #can't leak
+IQR_VAL    = #can't leak
 
 # Neu phat hien mau Y la nhiet do tho (C):
 #   False -> dung chuong trinh va bao loi (khuyen nghi, de sua tan goc file y)
