@@ -67,7 +67,7 @@ def main():
         out[VAR_TX].attrs["long_name"] = "correlation coefficient Tx - GP850"
         out = out.expand_dims(time=[gp.time.values[0]])
 
-        out_file = f"Tx.p+{lag}d_GP850.p_corrmap.nc"
+        out_file = f"Tx.p+{lag}_GP850.p_corrmap.nc"
         out.to_netcdf(out_file)
         print(f"Lag T+{lag} ngày: N = {n}, P{PCTL}(|r|) = {r_pctl:.4f} -> {out_file}")
 
