@@ -1,4 +1,3 @@
-'''
 import os
 import glob
 import re
@@ -12,7 +11,7 @@ from sklearn.model_selection import LeaveOneGroupOut
 # CAU HINH DUONG DAN & THAM SO (BAN hoi quy)
 # ==============================================================================
 # Thu muc chua Pred_Prob_Station_YYYY-MM-DD.xlsx (P(nang nong) tu predict_Tx_GP_binary.py)
-PRED_FOLDER = './Model_ClimaX_Regression_Y'
+PRED_FOLDER = './Model_Tx_GP_AFNO_Regression_Y'
 PRED_FILE_PATTERN = "Pred_Station_*.xlsx"
 Y_FOLDER    = '../y_binary'                 # Thu muc chua y_YYYY-MM-DD.xlsx (nhan 0/1)
 
@@ -435,7 +434,7 @@ def main():
 
 if __name__ == "__main__":
     main()
-'''
+    
 import os
 import glob
 import re
