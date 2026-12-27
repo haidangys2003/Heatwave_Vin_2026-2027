@@ -18,8 +18,8 @@ X_FILE_PATTERN = "Robust_Scaled_Tx_*.nc"
 X_NAME_REGEX = re.compile(r"Robust_Scaled_Tx_(\d{4}-\d{2}-\d{2})(.*)\.nc$")
 
 # Thong so Robust Scaler
-MEDIAN_VAL = 30.4
-IQR_VAL = 7.2
+MEDIAN_VAL = #can't leak
+IQR_VAL = #can't leak
 
 # Pham vi lag time (tu ngay -30 den -1)
 LAG_DAY_MIN = -30
