@@ -31,15 +31,13 @@ import xarray as xr
 # 1. CONFIGURATION
 # ============================================================
 
-EC_DIR = '/imhen-data/share-imhen/quyennh/DangDepTrai/Heatwave_Vin_2026July/EC_data/Tx_cf_daily/'
+EC_DIR = 'Heatwave_Vin_2026-2027/EC_data/Tx_cf_daily/'
 FILE_PATTERN = '*.nc'
 
 LONLAT_FILE = '../Lon-Lat.xlsx'          # cot: Stations, Lat, Lon
 
 OUTPUT_ROOT = './'
 OUTPUT_DIR_Y = os.path.join(OUTPUT_ROOT, 'EC_Interp_Original_Y')
-OUTPUT_DIR_DY = os.path.join(OUTPUT_ROOT, 'EC_Interp_Derivative_Y')
-EXPORT_DERIVATIVE = True                 # xuat them dY/dt nhu ban AI
 
 T_OUT = 30                               # so ngay du bao (base+1 ... base+T_OUT)
 
@@ -214,8 +212,6 @@ print(f"-> Tim thay {len(files)} file, se xu ly {len(selected)} file", flush=Tru
 # ============================================================
 
 os.makedirs(OUTPUT_DIR_Y, exist_ok=True)
-if EXPORT_DERIVATIVE:
-    os.makedirs(OUTPUT_DIR_DY, exist_ok=True)
 
 print("\n" + "=" * 70)
 print("NOI SUY VA XUAT EXCEL")
@@ -260,11 +256,6 @@ for i, (fpath, _) in enumerate(selected):
         out_path_y = os.path.join(OUTPUT_DIR_Y, f'Pred_Station_{base_date_str}.xlsx')
         export_to_excel(y_orig, station_names, forecast_dates, out_path_y)
 
-        if EXPORT_DERIVATIVE:
-            y_deriv = np.gradient(y_orig, axis=0)
-            out_path_dy = os.path.join(OUTPUT_DIR_DY, f'Pred_dY_Station_{base_date_str}.xlsx')
-            export_to_excel(y_deriv, station_names, forecast_dates, out_path_dy)
-
         n_ok += 1
 
     except Exception as e:
@@ -285,5 +276,3 @@ print("=" * 70)
 print(f"OK   : {n_ok}")
 print(f"LOI  : {n_err}")
 print(f"\nY (nhiet do noi suy) : {OUTPUT_DIR_Y}/")
-if EXPORT_DERIVATIVE:
-    print(f"dY/dt                : {OUTPUT_DIR_DY}/")
